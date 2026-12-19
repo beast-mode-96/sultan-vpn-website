@@ -1,0 +1,13 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Website checks
+        run: |
+          test -f index.html
+          grep -q "Sultan VPN" index.html
+          ! grep -qi "unlimited" index.html || grep -qi "No unlimited" index.html
+          echo "Website checks passed"
