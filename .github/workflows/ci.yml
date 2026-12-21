@@ -8,6 +8,10 @@ jobs:
       - name: Website checks
         run: |
           test -f index.html
-          grep -q "Sultan VPN" index.html
+          test -f theme.css
+          grep -q "VPN 96" index.html
+          grep -q 'href="theme.css"' index.html
+          ! grep -q "<style" index.html
+          ! grep -q 'style="' index.html
           ! grep -qi "unlimited" index.html || grep -qi "No unlimited" index.html
           echo "Website checks passed"
