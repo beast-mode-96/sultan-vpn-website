@@ -1,11 +1,63 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VPN 96 — own-use prototype</title>
-<link rel="stylesheet" href="theme.css"></head>
-<body><main class="card">
-<h1>VPN 96</h1>
-<p>Own-use WireGuard prototype, in build. Not a public VPN service yet.</p>
-<p>Planned differentiator: MSR 4096 device + fingerprint login instead of passwords and OTPs.</p>
-<p>Honest status: free-server prototype first, one country, legal use only. No unlimited or no-logs claims until verified on the real server.</p>
-</main></body></html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPN 96 — Your own WireGuard VPN</title>
+<meta name="description" content="VPN 96 is an own-use WireGuard VPN prototype: one peer per device, public-key-only registration, honest free-server limits.">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="index.html">VPN 96</a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#status">Status</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>Your own VPN. Your own server.</h1>
+    <p>VPN 96 is a personal WireGuard VPN prototype. One peer per device, keys generated on the device they belong to, and honest limits stated up front.</p>
+    <p class="note">Prototype status: not a public VPN service yet. Legal use only.</p>
+  </section>
+  <section id="features" class="section">
+    <h2>Features</h2>
+    <div class="grid">
+      <article class="box"><h3>WireGuard tunnel</h3><p>Modern, fast UDP tunnel on port 51820 with NAT forwarding and DNS pushed to the client.</p></article>
+      <article class="box"><h3>One peer per device</h3><p>Phone first. Each device gets its own peer and can be revoked on its own.</p></article>
+      <article class="box"><h3>Public key only</h3><p>Registration accepts public keys only. Private keys never leave the device or server they belong to.</p></article>
+      <article class="box"><h3>Duplicate protection</h3><p>Duplicate peer name, public key, and IP address are rejected before anything is written.</p></article>
+      <article class="box"><h3>Peer-safe reinstall</h3><p>Re-running the installer preserves existing peers instead of wiping them.</p></article>
+      <article class="box"><h3>96 control gate, built</h3><p>Peer changes can require a fresh MSR 4096 device + fingerprint approval instead of passwords and OTPs. The gate code is built and tested; live fingerprint wiring waits for the real server and phone test.</p></article>
+    </div>
+  </section>
+  <section id="how" class="section">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li>Create a free server in the country you want as your exit.</li>
+      <li>Run the installer; it sets up WireGuard and opens UDP 51820.</li>
+      <li>Add your phone as a peer using its public key only.</li>
+      <li>Connect, then verify exit IP country and speed.</li>
+    </ol>
+  </section>
+  <section id="status" class="section">
+    <h2>Honest status</h2>
+    <p>Core scripts and tests are built and passing. The real server is not created yet: the strong free route needs the owner's own cloud signup, and no-card free servers have traffic or IPv4 limits that suit testing only.</p>
+    <p>No unlimited, no-logs, or speed claims are made until they are verified on the real server.</p>
+  </section>
+  <section id="faq" class="section">
+    <h2>FAQ</h2>
+    <details><summary>Is VPN 96 free?</summary><p>The prototype is built to run inside free tiers. No paid plan is required by the software itself; server choice decides the limits.</p></details>
+    <details><summary>Which country will my IP show?</summary><p>The country of your own server. One server means one exit country.</p></details>
+    <details><summary>Do you store my private key?</summary><p>No. Private keys are generated and kept on the device or server they belong to.</p></details>
+    <details><summary>Is it ready to download?</summary><p>Not yet. The Android app path starts after the tunnel is proven on a real server.</p></details>
+  </section>
+</main>
+<footer class="footer">
+  <p>VPN 96 — own-use prototype. Legal use only.</p>
+</footer>
+</body>
+</html>
