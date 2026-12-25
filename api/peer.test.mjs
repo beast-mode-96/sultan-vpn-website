@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import { isWireGuardPublicKey, validatePeerRequest, nextPeerIp } from "./peer.mjs";
+let n=0; const eq=(a,b)=>{assert.deepEqual(a,b);n++;};
+const K="A".repeat(43)+"=", K2="B".repeat(43)+"=";
+eq(isWireGuardPublicKey(K),true); eq(isWireGuardPublicKey("not-a-key"),false);
+eq(validatePeerRequest({name:"Phone",publicKey:K}).ip,"10.96.0.2");
+eq(validatePeerRequest({name:"phone",publicKey:K2},[{name:"PHONE",publicKey:K,ip:"10.96.0.2"}]).reason,"duplicate_name");
+eq(validatePeerRequest({name:"tablet",publicKey:K},[{name:"phone",publicKey:K,ip:"10.96.0.2"}]).reason,"duplicate_key");
+eq(validatePeerRequest({name:"phone",publicKey:K,privateKey:"x"}).reason,"private_material_refused");
+eq(validatePeerRequest({name:"bad name!",publicKey:K}).reason,"bad_name");
+eq(nextPeerIp(["10.96.0.2","10.96.0.3"]),"10.96.0.4");
+eq(nextPeerIp(Array.from({length:253},(_,i)=>`10.96.0.${i+2}`)),null);
+console.log(`peer.test.mjs ${n}/${n} pass`);
