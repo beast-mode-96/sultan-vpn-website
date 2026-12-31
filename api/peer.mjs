@@ -13,9 +13,9 @@ export function validatePeerRequest(req,existing=[]){
   if(!plain(req))return {ok:false,reason:"missing"};
   if(Object.keys(req).some(k=>/private|secret|password|passphrase/i.test(k)))return {ok:false,reason:"private_material_refused"};
   if(!exact(req,["name","publicKey"]))return {ok:false,reason:"unexpected_field"};
-  const name=nameOf(req.name);
+  const name=nameOf(req.name.trim());
   if(!NAME.test(name))return {ok:false,reason:"bad_name"};
-  if(!isWireGuardPublicKey(req.publicKey))return {ok:false,reason:"bad_public_key"};
+  if(!isWireGuardPublicKey(req.publicKey.trim()))return {ok:false,reason:"bad_public_key"};
   if(!Array.isArray(existing)||existing.length>253)return {ok:false,reason:"bad_inventory"};
   const names=new Set(),keys=new Set(),ips=new Set();
   for(const p of existing){
